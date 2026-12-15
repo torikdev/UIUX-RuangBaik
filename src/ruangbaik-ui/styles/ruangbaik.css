@@ -1,0 +1,116 @@
+/*
+ * Ruang Baik UI — design token + gaya dasar (Tailwind CSS v4).
+ * Pakai SETELAH Tailwind:
+ *   @import "tailwindcss";
+ *   @import "<path>/ruangbaik-ui/styles/ruangbaik.css";
+ *
+ * Mengikuti Brand Guidelines Ruang Baik (https://ruangbaik.com/brandguidelinesruangbaik):
+ *   Navy Ruang  #3A415B (dominan)   · Gradasi #39455F → #252837
+ *   Navy Tengah #646C8A · Navy Lembut #B9BFD3 · Kabut #EEF0F5
+ *   Amber       #FFB400 (aksen ±3%: penekanan, status, tanda #)
+ *   Headline: Philosopher Bold · Teks: Raleway · Kecil/footer: Montserrat
+ *
+ * Font dibaca dari variabel --font-philosopher / --font-raleway / --font-montserrat
+ * (diisi next/font lewat fonts.ts, atau lewat fonts-cdn.css untuk app non-Next).
+ */
+@theme {
+  --color-navy-50: #f6f7fa;
+  --color-navy-100: #eef0f5; /* Kabut */
+  --color-navy-200: #dde1ea;
+  --color-navy-300: #b9bfd3; /* Navy Lembut */
+  --color-navy-400: #8e95b0;
+  --color-navy-500: #646c8a; /* Navy Tengah */
+  --color-navy-600: #4a5270;
+  --color-navy-700: #3a415b; /* Navy Ruang */
+  --color-navy-800: #2f3549;
+  --color-navy-900: #252837; /* Navy Dalam */
+  --color-navy-950: #1a1c27;
+
+  --color-sun-50: #fff8e6;
+  --color-sun-100: #ffefc2;
+  --color-sun-200: #ffdf85;
+  --color-sun-300: #ffcf4d;
+  --color-sun-400: #ffc226;
+  --color-sun-500: #ffb400; /* Amber poster */
+  --color-sun-600: #db9a00;
+  --color-sun-700: #a87600;
+  --color-sun-800: #7a5600;
+
+  --font-sans: var(--font-raleway), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-philosopher), Georgia, serif;
+  --font-accent: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(37 40 55 / 0.04), 0 4px 16px -6px rgb(37 40 55 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(37 40 55 / 0.05), 0 12px 32px -10px rgb(37 40 55 / 0.18);
+}
+
+@layer base {
+  :root { color-scheme: light; }
+
+  /* Tailwind v4 memakai currentColor untuk border; samakan dengan garis lembut brand. */
+  *, ::before, ::after { border-color: var(--color-navy-200); }
+
+  body {
+    background: var(--color-navy-50);
+    color: var(--color-navy-900);
+    font-family: var(--font-sans);
+    /* Raleway default memakai angka old-style; admin butuh angka rata & tabular. */
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; color: var(--color-navy-800); }
+  h1 { font-weight: 700; }
+  h2, h3 { font-weight: 700; }
+
+  ::selection { background: var(--color-sun-200); color: var(--color-navy-900); }
+
+  a { text-underline-offset: 3px; }
+  button, [type="submit"] { cursor: pointer; transition: background-color .15s, color .15s, box-shadow .15s, border-color .15s; }
+  button:disabled { cursor: not-allowed; opacity: .55; }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]),
+  select, textarea {
+    background-color: #fff;
+    border-color: var(--color-navy-200);
+    border-radius: 0.625rem;
+    color: var(--color-navy-900);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input::placeholder, textarea::placeholder { color: var(--color-navy-400); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: none;
+    border-color: var(--color-navy-500);
+    box-shadow: 0 0 0 3px rgb(255 180 0 / 0.28);
+  }
+  input[type="file"] { font-size: .875rem; color: var(--color-navy-600); }
+  input[type="file"]::file-selector-button {
+    margin-right: .75rem; border: 1px solid var(--color-navy-200); border-radius: .5rem;
+    background: var(--color-navy-100); padding: .375rem .75rem; color: var(--color-navy-700); cursor: pointer;
+  }
+
+  table thead { color: var(--color-navy-500); }
+  table tbody tr { transition: background-color .12s; }
+  table tbody tr:hover { background: var(--color-navy-50); }
+
+  :focus-visible { outline: 2px solid var(--color-sun-500); outline-offset: 2px; }
+}
+
+/* Tailwind v4: kelas yang dipakai lewat @apply harus didefinisikan sebagai @utility. */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition disabled:opacity-50;
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-navy-200/70 bg-white p-5 shadow-card; }
+  .btn-primary { @apply btn bg-navy-700 text-white shadow-sm hover:bg-navy-800; }
+  .btn-accent { @apply btn bg-sun-500 text-navy-900 shadow-sm hover:bg-sun-400; }
+  .btn-outline { @apply btn border border-navy-200 bg-white text-navy-700 hover:border-navy-300 hover:bg-navy-50; }
+  .btn-ghost { @apply btn text-navy-600 hover:bg-navy-100 hover:text-navy-800; }
+  .input { @apply w-full border px-3 py-2 text-sm; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-navy-700; }
+  .eyebrow { @apply font-accent text-[11px] font-semibold tracking-[0.14em] text-navy-500 uppercase; }
+  .table-base { @apply w-full text-sm; }
+  .table-base th { @apply border-b border-navy-200 px-3 py-2.5 text-left text-xs font-semibold tracking-wide text-navy-500 uppercase; }
+  .table-base td { @apply border-b border-navy-100 px-3 py-2.5; }
+  .bg-brand-gradient { background: linear-gradient(180deg, #39455f 0%, #252837 100%); }
+}

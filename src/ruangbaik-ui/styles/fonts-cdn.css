@@ -1,0 +1,12 @@
+/*
+ * Alternatif untuk app non-Next.js (mis. Laravel + Vite): memuat font brand dari
+ * Google Fonts dan mengisi variabel yang dibaca ruangbaik.css.
+ * Impor file ini PALING ATAS (sebelum @import "tailwindcss").
+ */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Philosopher:wght@400;700&family=Raleway:wght@400;500;600;700&display=swap");
+
+:root {
+  --font-philosopher: "Philosopher";
+  --font-raleway: "Raleway";
+  --font-montserrat: "Montserrat";
+}
